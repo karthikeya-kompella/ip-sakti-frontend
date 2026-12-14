@@ -1,8 +1,72 @@
-# IP-SAKTI Sahayak
-`npm i && npm run dev` → Landing: http://localhost:5173/  ·  App: http://localhost:5173/app/
-- Landing (`index.html`) links to `/app/login`; the app is a React SPA under `/app`. To host them on different domains, change those hrefs to the app's full URL and set Vite `base` for the app build.
-- API URL: `VITE_API_URL` (default http://127.0.0.1:8000). Backend must allow CORS from the dev origin.
-- Production hosting needs an SPA fallback so `/app/*` serves `dist/app/index.html`.
-- Admin: only the 5 provided endpoints are real. Admin functions in `src/services/api.js` throw "not connected" until you add the endpoints.
+# IP-SAKTI Sahayak — Frontend
 
-- Admin: set `VITE_ADMIN_EMAIL` (e.g. in `.env`) to the admin account email. This only controls redirects/UI; the backend must enforce admin access. `response_language:"auto"` and multipart field names (file,title,regime,language,doc_type,source_url) are assumptions: adjust in `api.js` if your backend differs.
+The web app for **IP-SAKTI Sahayak**, a multilingual assistant for
+intellectual-property and regulatory questions about Ayurvedic products across
+India (AYUSH), the US (FDA) and China (NMPA).
+
+Backend: [ip-sakti](https://github.com/karthikeya-kompella/ip-sakti)
+
+---
+
+## Features
+
+- **Landing page** with an animated WebGL shader background
+- **Sign up / log in** (JWT stored in the browser)
+- **Ask** — question in one jurisdiction, answer with citations and a confidence level
+- **Compare** — the same question answered for several jurisdictions side by side
+- **Jurisdictions** — the regulators the assistant covers
+- **Admin panel** — upload regulation PDFs (with upload progress), list and delete documents
+- Protected routes for signed-in users and a separate admin-only route
+
+## Tech Stack
+
+| | |
+|---|---|
+| Framework | React 18 + Vite |
+| Routing | React Router (`/` landing, `/app/*` single-page app) |
+| Visuals | Custom WebGL fragment shader |
+| API | `fetch` + `XMLHttpRequest` (for upload progress) |
+| Hosting | Vercel |
+
+## Pages
+
+| Route | Page |
+|---|---|
+| `/` | Landing |
+| `/app/login`, `/app/register` | Authentication |
+| `/app/query` | Ask a question in one jurisdiction |
+| `/app/compare` | Compare jurisdictions |
+| `/app/jurisdictions` | Supported regulators |
+| `/app/admin` | Document management (admin only) |
+
+## Getting Started
+
+```bash
+git clone https://github.com/karthikeya-kompella/ip-sakti-frontend.git
+cd ip-sakti-frontend
+npm install
+cp .env.example .env      # set VITE_API_URL and VITE_ADMIN_EMAIL
+npm run dev
+```
+
+- Landing: http://localhost:5173/
+- App: http://localhost:5173/app/
+
+| Variable | Purpose |
+|---|---|
+| `VITE_API_URL` | Backend URL (default `http://127.0.0.1:8000`) |
+| `VITE_ADMIN_EMAIL` | Which account sees the admin panel |
+
+The backend must allow CORS from the frontend's origin.
+
+## Notes
+
+- `VITE_ADMIN_EMAIL` only controls what the UI shows; the **backend** enforces
+  admin rights on every admin endpoint.
+- In production, `/app/*` needs an SPA fallback to `app/index.html`
+  (configured in `vercel.json`).
+
+## Author
+
+**Karthikeya Kompella** — [GitHub](https://github.com/karthikeya-kompella) ·
+[LinkedIn](https://www.linkedin.com/in/karthikeyakompella/)
